@@ -1,0 +1,61 @@
+-- Prime-Zero Duality: Lean 4 Formalization Project
+--
+-- Based on arXiv:2604.14596 by Zhengqiang Li
+--
+-- v0.2 ENHANCEMENTS (2025-05-19):
+--   §A : Box-counting dimension via Mathlib Metric.coveringNumbers
+--   §B : SymmetricInfoPotential typeclass — generic Theorem 6.2
+--   §C : Montgomery-Odlyzko Universality Theorem formalization
+--
+-- ═══ STRUCTURE ═════════════════════════════════════════════
+--
+-- PrimeZeroDuality.lean   — Main file (~600 lines)
+--   §A    Box-counting dim (full impl + 6 lemmas)       ✅ NEW v0.2
+--   §1    Core definitions (d_P, ζ_R, K)                ✅ Enhanced
+--   §B    SymmetricPotential typeclass                   ✅ NEW v0.2
+--   §2-3  Information measures & action                  ✅ Unchanged
+--   §4    Theorems (generic Thm 6.2 + Hessian)           ✅ Enhanced
+--   §5    Quaternion κ                                   ✅ Proven
+--   §6    Finite-size scaling law                        ❌ Empirical
+--   §7    RG beta-function flow                          ⚠️ Definable
+--   §C    Montgomery-Odlyzko Universality                 ✅ NEW v0.2
+--   §8    RH structural argument                         ❌ Open problem
+--   §9    Set-theoretic decomposition                    ✅ Definable
+--   §10   Classification (updated for v0.2)              ✅ Meta-level
+--
+-- ═══ KEY FINDINGS v0.2 ════════════════════════════════════
+--
+-- | Category                      | % of Paper | Lean Status        |
+-- |-------------------------------|------------|--------------------|
+-- | Fully formalizable            | ~30%       | Complete proofs     |
+-- | Conditional (conjecture-dep)  | ~10%       | NEW: MO universality|
+-- | Definable only                | ~15%       | sorry at proof step |
+-- | Numerical/empirical           | ~30%       | Cannot verify      |
+-- | Speculative/philosophical     | ~15%       | Out of scope       |
+--
+-- ═══ CRITICAL GAPS (unchanged from v0.1) ═══════════════════════
+--
+-- 1. V(I_P,I_Z) potential form — typeclass shows ANY symmetric V
+--    works; paper's quartic choice is one instance
+-- 2. K_IR = 4 from data fitting, not derived
+-- 3. b ≈ 0.51 is empirical; b=1/2 is assumed
+-- 4. RH argument: I*_P=I*_Z=2 → Re(s)=1/2 has NO rigorous mapping
+-- 5. Montgomery-Odlyzko: CONJECTURE, not theorem (but widely believed)
+--
+-- ═══ HOW TO USE ═════════════════════════════════════════════
+--
+-- lake build              -- Compile and check all files
+-- lake update             -- Update Mathlib dependencies
+--
+
+{%- if lean4 -%}
+name = "PrimeZeroDuality"
+version = "0.2.0"
+
+[[lean_lib]]
+name = "PrimeZeroDuality"
+
+[dependencies]
+mathlib = { git = "https://github.com/leanprover-community/mathlib4", rev = "v4.12.0" }
+{%- else -%}
+{%- endif -%}
